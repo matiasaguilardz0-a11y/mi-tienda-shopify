@@ -14,6 +14,18 @@
   // encuadre: qué zona de la foto se ve cuando el cuadro la recorta
   const img = (p, alt = "") => `<img src="${esc(p.foto)}" alt="${esc(alt)}" style="object-position:${esc(p.encuadre || "50% 30%")}">`;
 
+  // Cookies: el pedido solo se guarda en el navegador si la persona acepta
+  let permiso = null;
+  try { permiso = localStorage.getItem("cm-cookies"); } catch {}
+  const guardar = () => {
+    try {
+      if (permiso === "si") {
+        localStorage.setItem("cm-pedido", JSON.stringify(pedido));
+        localStorage.setItem("cm-fotos", JSON.stringify(fotos));
+      } else { localStorage.removeItem("cm-pedido"); localStorage.removeItem("cm-fotos"); }
+    } catch {}
+  };
+
   let pedido = {};
   try { pedido = JSON.parse(localStorage.getItem("cm-pedido")) || {}; } catch {}
   let fotos = {};   // piezas de las que el cliente quiere ver más fotos
@@ -52,7 +64,7 @@
     const faltan = ids.some(id => pieza(id).precio == null);
     $("total").textContent = !suma ? "Te confirmamos el precio por WhatsApp." : `Total: ${dinero(suma)}${faltan ? " más las piezas a consultar" : ""}`;
     $("enviar").href = `https://wa.me/${TIENDA.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(mensaje())}`;
-    try { localStorage.setItem("cm-pedido", JSON.stringify(pedido)); localStorage.setItem("cm-fotos", JSON.stringify(fotos)); } catch {}
+    guardar();
   };
 
   let reloj;
@@ -66,6 +78,12 @@
     const b = e.target.closest("button");
     if (!b) return;
     const d = b.dataset;
+    if (d.cookies) {
+      permiso = d.cookies;
+      try { localStorage.setItem("cm-cookies", permiso); } catch {}
+      guardar();
+      $("cookies").hidden = true;
+    }
     if ("cerrar" in d) b.closest("dialog").close();
     if (d.ver) {
       const p = pieza(d.ver);
@@ -95,6 +113,8 @@
     pintar();
     $("fotos-" + id).focus();
   });
+  $("cookies").hidden = !!permiso;
+  $("ver-cookies").onclick = () => { $("cookies").hidden = false; $("cookies").querySelector("button").focus(); };
   $("ver-pedido").onclick = () => $("pedido").showModal();
   $("copiar").onclick = async () => {
     try { await navigator.clipboard.writeText(mensaje()); $("copiar").textContent = "Pedido copiado"; }

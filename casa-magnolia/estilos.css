@@ -93,6 +93,14 @@ dialog::backdrop{background:rgb(43 32 25/.6)}
 #acciones[hidden]{display:none}
 #aviso{position:fixed;z-index:9;left:50%;bottom:24px;translate:-50% 0;width:max-content;max-width:calc(100vw - 32px);background:var(--oscuro);color:#fff;padding:14px 22px;opacity:0;pointer-events:none;transition:opacity .2s}
 #aviso.si{opacity:1}
+#ver-cookies{border:0;background:none;color:inherit;font:inherit;padding:12px 0;cursor:pointer}
+#ver-cookies:hover{text-decoration:underline;text-underline-offset:6px}
+#cookies{position:fixed;z-index:8;right:20px;bottom:20px;width:min(440px,calc(100vw - 40px));background:var(--blanco);border:1px solid var(--linea);box-shadow:0 14px 44px rgb(59 42 31/.22);padding:22px 24px 24px}
+#cookies[hidden]{display:none}
+#cookies h2{font-size:28px}
+#cookies p{margin:8px 0 18px;font-size:16px}
+.botones{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#cookies:not([hidden])~#aviso{bottom:auto;top:96px}
 
 @media(max-width:760px){
   header nav{display:none}
@@ -121,6 +129,9 @@ dialog::backdrop{background:rgb(43 32 25/.6)}
   #inicio{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);height:calc(100svh - 64px);min-height:600px;max-height:820px}
   #inicio .texto{padding:28px 5vw 32px;padding-left:max(20px,5vw)}
   #inicio p{font-size:17px;margin:14px 0 22px}
+  #cookies{right:12px;bottom:12px;width:calc(100vw - 24px);padding:16px 18px 18px}
+  #cookies h2{font-size:24px}
+  #cookies p{margin:4px 0 12px;font-size:15px;line-height:1.45}
   #ficha[open]{grid-template-columns:1fr}
   #ficha img{height:38dvh}
   #ficha div{padding:8px 20px 14px;gap:10px}

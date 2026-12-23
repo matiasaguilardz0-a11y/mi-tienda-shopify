@@ -57,7 +57,7 @@
 <footer class="band">
   <img class="sello" src="img/logo.webp" alt="Casa Magnolia Decoración" width="600" height="616" loading="lazy">
   <p>Decoración para el hogar</p>
-  <nav aria-label="Pie de página"><a href="#piezas">Piezas</a><a href="#conjuntos">Conjuntos</a><a href="#pedir">Cómo pedir</a></nav>
+  <nav aria-label="Pie de página"><a href="#piezas">Piezas</a><a href="#conjuntos">Conjuntos</a><a href="#pedir">Cómo pedir</a><button id="ver-cookies" type="button">Cookies</button></nav>
 </footer>
 
 <dialog id="ficha" aria-labelledby="ficha-nombre"></dialog>
@@ -71,6 +71,11 @@
     <button id="copiar" class="btn linea" type="button">Copiar pedido</button>
   </div>
 </dialog>
+<section id="cookies" aria-labelledby="cookies-titulo" hidden>
+  <div><h2 id="cookies-titulo">Cookies</h2>
+  <p>Guardamos en tu navegador las piezas de tu pedido para que sigan ahí cuando vuelvas. No usamos cookies de publicidad ni de seguimiento.</p></div>
+  <div class="botones"><button class="btn linea" type="button" data-cookies="no">Rechazar</button><button class="btn cafe" type="button" data-cookies="si">Aceptar</button></div>
+</section>
 <p id="aviso" role="status"></p>
 
 <script src="productos.js"></script>
