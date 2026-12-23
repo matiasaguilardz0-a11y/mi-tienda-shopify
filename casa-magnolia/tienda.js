@@ -31,7 +31,7 @@
   $("lista").className = ["tres", "cuatro", "dos"][PRODUCTOS.length % 3];
   $("lista").innerHTML = PRODUCTOS.map(p => `<li>
     <button class="foto" type="button" data-ver="${esc(p.id)}" aria-label="Ver ${esc(p.nombre)}">${img(p)}</button>
-    <div class="info"><h3>${esc(p.nombre)}</h3><p>${esc(p.acabado)}</p><p class="precio">${precio(p)}</p>
+    <div class="info"><h3>${esc(p.nombre)}</h3><p>${esc(p.acabado)}${p.medidas ? `<br>${esc(p.medidas)}` : ""}</p><p class="precio">${precio(p)}</p>
     <button class="btn linea" type="button" data-agregar="${esc(p.id)}" aria-label="Agregar ${esc(p.nombre)}">Agregar</button></div></li>`).join("");
 
   $("pares").innerHTML = PARES.filter(c => c.ids.every(pieza)).map(c => `<article>
@@ -84,7 +84,7 @@
     if (d.ver) {
       const p = pieza(d.ver);
       $("ficha").innerHTML = `${img(p, p.nombre)}<div><button class="cerrar" type="button" data-cerrar>Cerrar</button>
-        <h2 id="ficha-nombre">${esc(p.nombre)}</h2><p class="gris">${esc(p.acabado)}</p><p>${esc(p.descripcion)}</p><p>${esc(p.lugar)}</p><strong>${precio(p)}</strong>
+        <h2 id="ficha-nombre">${esc(p.nombre)}</h2><p class="gris">${esc(p.acabado)}${p.medidas ? `<br>Medidas: ${esc(p.medidas)}` : ""}</p><p>${esc(p.descripcion)}</p><p>${esc(p.lugar)}</p><strong>${precio(p)}</strong>
         <button class="btn cafe" type="button" data-agregar="${esc(p.id)}">Agregar al pedido</button></div>`;
       $("ficha").showModal();
     }
