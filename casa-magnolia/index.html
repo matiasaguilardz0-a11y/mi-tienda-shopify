@@ -73,10 +73,11 @@
 <dialog id="ficha" aria-labelledby="ficha-nombre"></dialog>
 
 <dialog id="pedido" aria-labelledby="pedido-titulo">
-  <div class="cab"><h2 id="pedido-titulo">Mi pedido</h2><button class="cerrar" type="button" data-cerrar>Cerrar</button></div>
+  <div class="cab"><h2 id="pedido-titulo" tabindex="-1" autofocus>Mi pedido</h2><button class="cerrar" type="button" data-cerrar>Cerrar</button></div>
   <div id="lineas"></div>
   <div id="acciones">
-    <p class="incluye"><strong>Tu pedido incluye fotos.</strong> Te mandamos fotos de cada pieza por WhatsApp antes de confirmar. Manejamos apartado y la entrega en Torreón, Coahuila, es gratis.</p>
+    <div class="incluye"><h3>Información</h3>
+      <ul><li>Te mandamos fotos de cada pieza por WhatsApp antes de confirmar.</li><li>Manejamos sistema de apartado.</li><li>Entrega gratis en Torreón, Coahuila.</li></ul></div>
     <p id="total"></p>
     <a id="enviar" class="btn cafe" target="_blank" rel="noopener">Enviar por WhatsApp</a>
     <button id="copiar" class="btn linea" type="button">Copiar pedido</button>
