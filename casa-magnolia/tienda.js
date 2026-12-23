@@ -28,6 +28,7 @@
   try { pedido = JSON.parse(localStorage.getItem("cm-pedido")) || {}; } catch {}
   for (const id in pedido) if (!pieza(id) || !(pedido[id] > 0)) delete pedido[id];
 
+  $("lista").className = ["tres", "cuatro", "dos"][PRODUCTOS.length % 3];
   $("lista").innerHTML = PRODUCTOS.map(p => `<li>
     <button class="foto" type="button" data-ver="${esc(p.id)}" aria-label="Ver ${esc(p.nombre)}">${img(p)}</button>
     <div class="info"><h3>${esc(p.nombre)}</h3><p>${esc(p.acabado)}</p><p class="precio">${precio(p)}</p>

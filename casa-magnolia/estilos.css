@@ -40,9 +40,10 @@ header .btn{min-height:44px;padding-inline:16px}
 .intro{color:var(--gris);margin-top:12px}
 #lista{list-style:none;margin:clamp(28px,4vw,48px) 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:40px 20px}
 #lista li{grid-column:span 2;display:flex;flex-direction:column}
-#lista li:nth-child(-n+2){grid-column:span 3}
+/* la primera fila cambia para que nunca quede una pieza sola al final */
+#lista.dos li:nth-child(-n+2),#lista.cuatro li:nth-child(-n+4){grid-column:span 3}
 .foto{display:block;width:100%;padding:0;border:0;background:var(--piedra);cursor:pointer;overflow:hidden;aspect-ratio:3/4}
-#lista li:nth-child(-n+2) .foto{aspect-ratio:1}
+#lista.dos li:nth-child(-n+2) .foto,#lista.cuatro li:nth-child(-n+4) .foto{aspect-ratio:1}
 .foto img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 @media(hover:hover){.foto:hover img{transform:scale(1.03)}}
 .info{padding-top:18px;display:flex;flex-direction:column;flex:1;align-items:flex-start}
@@ -107,9 +108,9 @@ dialog::backdrop{background:rgb(43 32 25/.6)}
   .marca{font-size:24px;gap:10px}
   header .marca img{width:48px}
   #lista{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 14px}
-  #lista li,#lista li:nth-child(-n+2){grid-column:span 1}
-  #lista li:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:end}
-  #lista li .foto,#lista li:nth-child(-n+2) .foto{aspect-ratio:3/4}
+  #lista li,#lista.dos li:nth-child(-n+2),#lista.cuatro li:nth-child(-n+4){grid-column:span 1}
+  #lista[class] li:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:end}
+  #lista li .foto,#lista.dos li:nth-child(-n+2) .foto,#lista.cuatro li:nth-child(-n+4) .foto{aspect-ratio:3/4}
   #lista h3{font-size:23px}
   .info p{font-size:15px}
   .info .btn{padding-inline:14px;width:100%}
