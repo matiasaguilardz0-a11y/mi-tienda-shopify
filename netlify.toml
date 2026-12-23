@@ -1,0 +1,4 @@
+# Casa Magnolia: sitio estático, sin compilación
+[build]
+  publish = "casa-magnolia"
+  command = ""
