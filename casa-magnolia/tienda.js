@@ -2,7 +2,7 @@
   const $ = id => document.getElementById(id);
   const esc = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
   const pieza = id => PRODUCTOS.find(p => p.id === id);
-  const dinero = n => TIENDA.moneda + n.toLocaleString("es");
+  const dinero = n => TIENDA.moneda + n.toLocaleString("es-MX");
   const precio = p => p.precio == null ? "Precio a consultar" : dinero(p.precio);
 
   // Conjuntos sugeridos: dos id de productos.js
