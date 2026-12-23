@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Casa Magnolia decoración</title>
+<meta name="claude:search" content="Tienda en línea de decoración para el hogar Casa Magnolia. Muestra cinco piezas, esculturas y un tibor azul, cada una en su cuadro. La persona abre una pieza, la agrega a su pedido y lo envía por WhatsApp. Diseño clásico en azul cobalto, blanco y tonos piedra.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Casa Magnolia: esculturas y piezas decorativas para el hogar. Elige las tuyas y pide por WhatsApp.">
+<meta name="theme-color" content="#1b2f78">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header class="band">
+  <a class="marca" href="#inicio">Casa Magnolia</a>
+  <nav aria-label="Principal"><a href="#piezas">Piezas</a><a href="#conjuntos">Conjuntos</a><a href="#pedir">Cómo pedir</a></nav>
+  <button id="ver-pedido" class="btn claro" type="button">Mi pedido <span id="cuenta">0</span></button>
+</header>
+
+<main>
+<section id="inicio">
+  <div class="texto">
+    <h1>Piezas que visten tu casa</h1>
+    <p>Esculturas y un tibor clásico, elegidos para dar carácter a tu sala, recibidor o comedor.</p>
+    <a class="btn claro" href="#piezas">Ver las piezas</a>
+  </div>
+  <img src="img/tibor-azul.jpg" alt="Tibor azul y blanco con flores y un ave, sobre un pedestal de piedra" width="776" height="1332" fetchpriority="high">
+</section>
+
+<section id="piezas" class="band">
+  <h2>Nuestras piezas</h2>
+  <p class="intro">Toca una foto para verla en grande.</p>
+  <ul id="lista"></ul>
+</section>
+
+<section id="conjuntos">
+  <div class="band">
+    <h2>Dos piezas que se llevan bien</h2>
+    <div id="pares"></div>
+  </div>
+</section>
+
+<section id="pedir" class="band">
+  <h2>Pide por WhatsApp</h2>
+  <ol>
+    <li><h3>Elige tus piezas</h3><p>Agrégalas a tu pedido y ajusta las cantidades.</p></li>
+    <li><h3>Envía el mensaje</h3><p>WhatsApp se abre con tu lista ya escrita.</p></li>
+    <li><h3>Acordamos los detalles</h3><p>Te confirmamos precio, disponibilidad y entrega.</p></li>
+  </ol>
+</section>
+</main>
+
+<footer class="band">
+  <p class="marca">Casa Magnolia</p>
+  <p>Decoración para el hogar</p>
+  <nav aria-label="Pie de página"><a href="#piezas">Piezas</a><a href="#conjuntos">Conjuntos</a><a href="#pedir">Cómo pedir</a></nav>
+</footer>
+
+<dialog id="ficha" aria-labelledby="ficha-nombre"></dialog>
+
+<dialog id="pedido" aria-labelledby="pedido-titulo">
+  <div class="cab"><h2 id="pedido-titulo">Mi pedido</h2><button class="cerrar" type="button" data-cerrar>Cerrar</button></div>
+  <div id="lineas"></div>
+  <div id="acciones">
+    <p id="total"></p>
+    <a id="enviar" class="btn azul" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+    <button id="copiar" class="btn linea" type="button">Copiar pedido</button>
+  </div>
+</dialog>
+<p id="aviso" role="status"></p>
+
+<script src="productos.js"></script>
+<script src="tienda.js"></script>
+</body>
+</html>
