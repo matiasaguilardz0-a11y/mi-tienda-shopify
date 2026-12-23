@@ -36,6 +36,9 @@
     return `Hola, Casa Magnolia. Me interesan estas piezas:\n${filas.join("\n")}\n¿Me confirman precio, disponibilidad y entrega?`;
   };
 
+  const chat = texto => `https://wa.me/${TIENDA.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(texto)}`;
+  $("pedir-fotos").href = chat("Hola, Casa Magnolia. Me gustaría ver más fotos de esta pieza: ");
+
   const pintar = () => {
     const ids = Object.keys(pedido);
     $("cuenta").textContent = Object.values(pedido).reduce((a, b) => a + b, 0);
@@ -48,7 +51,7 @@
     const suma = ids.reduce((s, id) => s + (pieza(id).precio || 0) * pedido[id], 0);
     const faltan = ids.some(id => pieza(id).precio == null);
     $("total").textContent = !suma ? "Te confirmamos el precio por WhatsApp." : `Total: ${dinero(suma)}${faltan ? " más las piezas a consultar" : ""}`;
-    $("enviar").href = `https://wa.me/${TIENDA.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(mensaje())}`;
+    $("enviar").href = chat(mensaje());
     try { localStorage.setItem("cm-pedido", JSON.stringify(pedido)); } catch {}
   };
 
@@ -68,7 +71,8 @@
       const p = pieza(d.ver);
       $("ficha").innerHTML = `${img(p, p.nombre)}<div><button class="cerrar" type="button" data-cerrar>Cerrar</button>
         <h2 id="ficha-nombre">${esc(p.nombre)}</h2><p class="gris">${esc(p.acabado)}</p><p>${esc(p.descripcion)}</p><p>${esc(p.lugar)}</p><strong>${precio(p)}</strong>
-        <button class="btn cafe" type="button" data-agregar="${esc(p.id)}">Agregar al pedido</button></div>`;
+        <button class="btn cafe" type="button" data-agregar="${esc(p.id)}">Agregar al pedido</button>
+        <a class="mas-fotos" target="_blank" rel="noopener" href="${esc(chat(`Hola, Casa Magnolia. ¿Me pueden mandar más fotos de esta pieza? ${p.nombre}`))}">Pedir más fotos de esta pieza</a></div>`;
       $("ficha").showModal();
     }
     if (d.agregar) {
