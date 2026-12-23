@@ -28,6 +28,7 @@
   document.querySelectorAll("[data-wa]").forEach(a => { a.href = wa(a.dataset.wa); });
   if (TIENDA.instagram) document.querySelectorAll("[data-instagram]").forEach(a => {
     a.href = `https://www.instagram.com/${encodeURIComponent(TIENDA.instagram.replace("@", ""))}/`;
+    if (a.dataset.instagram) a.textContent = `@${TIENDA.instagram.replace("@", "")}`;
     a.hidden = false;
   });
 
