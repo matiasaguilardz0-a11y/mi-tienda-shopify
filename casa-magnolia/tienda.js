@@ -19,17 +19,13 @@
   try { permiso = localStorage.getItem("cm-cookies"); } catch {}
   const guardar = () => {
     try {
-      if (permiso === "si") {
-        localStorage.setItem("cm-pedido", JSON.stringify(pedido));
-        localStorage.setItem("cm-fotos", JSON.stringify(fotos));
-      } else { localStorage.removeItem("cm-pedido"); localStorage.removeItem("cm-fotos"); }
+      if (permiso === "si") localStorage.setItem("cm-pedido", JSON.stringify(pedido));
+      else localStorage.removeItem("cm-pedido");
     } catch {}
   };
 
   let pedido = {};
   try { pedido = JSON.parse(localStorage.getItem("cm-pedido")) || {}; } catch {}
-  let fotos = {};   // piezas de las que el cliente quiere ver más fotos
-  try { fotos = JSON.parse(localStorage.getItem("cm-fotos")) || {}; } catch {}
   for (const id in pedido) if (!pieza(id) || !(pedido[id] > 0)) delete pedido[id];
 
   $("lista").innerHTML = PRODUCTOS.map(p => `<li>
@@ -45,9 +41,9 @@
   const mensaje = () => {
     const filas = Object.entries(pedido).map(([id, n]) => {
       const p = pieza(id);
-      return `- ${n} x ${p.nombre}${p.precio == null ? "" : ` (${dinero(p.precio * n)})`}${fotos[id] ? " - quiero ver más fotos" : ""}`;
+      return `- ${n} x ${p.nombre}${p.precio == null ? "" : ` (${dinero(p.precio * n)})`}`;
     });
-    return `Hola, Casa Magnolia. Me interesan estas piezas:\n${filas.join("\n")}\n${Object.keys(pedido).some(id => fotos[id]) ? "¿Me mandan las fotos y me confirman" : "¿Me confirman"} precio, disponibilidad y entrega?`;
+    return `Hola, Casa Magnolia. Me interesan estas piezas:\n${filas.join("\n")}\n¿Me mandan fotos de cada pieza y me confirman precio, disponibilidad y entrega?`;
   };
 
   const pintar = () => {
@@ -56,8 +52,7 @@
     $("lineas").innerHTML = ids.length ? ids.map(id => {
       const p = pieza(id), n = esc(p.nombre);
       return `<div class="fila">${img(p)}<div><strong>${n}</strong><div class="gris">${precio(p)}</div>
-        <div class="cant"><button type="button" data-id="${esc(id)}" data-mas="-1" aria-label="Quitar una ${n}">-</button><output>${pedido[id]}</output><button type="button" data-id="${esc(id)}" data-mas="1" aria-label="Agregar otra ${n}">+</button></div>
-        <label class="mas-fotos"><input type="checkbox" id="fotos-${esc(id)}" data-fotos="${esc(id)}"${fotos[id] ? " checked" : ""}>Quiero ver más fotos</label></div></div>`;
+        <div class="cant"><button type="button" data-id="${esc(id)}" data-mas="-1" aria-label="Quitar una ${n}">-</button><output>${pedido[id]}</output><button type="button" data-id="${esc(id)}" data-mas="1" aria-label="Agregar otra ${n}">+</button></div></div></div>`;
     }).join("") : `<p class="gris">Todavía no has agregado piezas. Elige una y aparecerá aquí.</p>`;
     $("acciones").hidden = !ids.length;
     const suma = ids.reduce((s, id) => s + (pieza(id).precio || 0) * pedido[id], 0);
@@ -101,17 +96,10 @@
     }
     if (d.mas) {
       pedido[d.id] += +d.mas;
-      if (pedido[d.id] < 1) { delete pedido[d.id]; delete fotos[d.id]; }
+      if (pedido[d.id] < 1) delete pedido[d.id];
       pintar();
       ($("lineas").querySelector(`[data-id="${d.id}"][data-mas="${d.mas}"]`) || $("pedido").querySelector("[data-cerrar]")).focus();
     }
-  });
-  $("lineas").addEventListener("change", e => {
-    const id = e.target.dataset.fotos;
-    if (!id) return;
-    if (e.target.checked) fotos[id] = true; else delete fotos[id];
-    pintar();
-    $("fotos-" + id).focus();
   });
   $("cookies").hidden = !!permiso;
   $("ver-cookies").onclick = () => { $("cookies").hidden = false; $("cookies").querySelector("button").focus(); };

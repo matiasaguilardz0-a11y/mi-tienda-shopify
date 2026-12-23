@@ -61,8 +61,7 @@ header .btn{min-height:44px;padding-inline:16px}
 #pedir li{padding-top:24px}
 #pedir li p{margin-top:8px;color:var(--gris);max-width:34ch}
 
-.mas-fotos{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:4px;cursor:pointer}
-.mas-fotos input{width:20px;height:20px;margin:0;accent-color:var(--cafe)}
+.incluye{background:var(--beige);padding:14px 16px;font-size:16px}
 
 footer{background:var(--oscuro);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:12px 32px;padding-block:44px}
 footer .sello{width:120px}
