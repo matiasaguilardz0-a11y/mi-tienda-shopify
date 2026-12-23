@@ -7,8 +7,8 @@
 
   // Conjuntos sugeridos: dos id de productos.js
   const PARES = [
-    { ids: ["tibor", "espiral"], titulo: "Azul y dorado", texto: "El tibor pone el color y la espiral la altura. Un clásico para el comedor o la entrada." },
-    { ids: ["luna", "lazo"], titulo: "Claro y oscuro", texto: "Dos formas redondas en tonos opuestos. Sobrio y fácil de ubicar en una repisa." },
+    { ids: ["nacar", "botella"], titulo: "Textura y brillo", texto: "La superficie mate del nácar junto al dorado liso. Lucen bien en una consola o al centro de la mesa." },
+    { ids: ["raiz", "cuenco"], titulo: "Tonos naturales", texto: "Una pieza de forma orgánica y un cuenco tejido. Cálidos y tranquilos para la sala o la entrada." },
   ];
 
   // encuadre: qué zona de la foto se ve cuando el cuadro la recorta
@@ -45,7 +45,7 @@
   const lamina = (TIENDA.portada || []).map(pieza).filter(Boolean);
   if (lamina.length > 1) {
     const caja = $("pase");
-    caja.innerHTML = lamina.map(p => `<button class="lamina" type="button" data-ver="${esc(p.id)}" aria-label="Ver ${esc(p.nombre)}">${img(p)}<span><strong>${esc(p.nombre)}</strong>${precio(p)}</span></button>`).join("")
+    caja.innerHTML = lamina.map(p => `<button class="lamina" type="button" data-ver="${esc(p.id)}" aria-label="Ver ${esc(p.nombre)}">${img(p.fotoPortada ? { ...p, foto: p.fotoPortada, encuadre: "" } : p)}<span><strong>${esc(p.nombre)}</strong>${precio(p)}</span></button>`).join("")
       + `<div class="mandos">${lamina.map((p, i) => `<button type="button" data-ir="${i}" aria-label="Mostrar ${esc(p.nombre)}"></button>`).join("")}<button id="pausa" type="button"></button></div>`;
     const hojas = [...caja.querySelectorAll(".lamina")], puntos = [...caja.querySelectorAll("[data-ir]")];
     let actual = 0, turno, parado = matchMedia("(prefers-reduced-motion:reduce)").matches, x0 = null, deslizo = false;

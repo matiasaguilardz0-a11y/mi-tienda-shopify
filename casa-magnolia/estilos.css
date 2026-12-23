@@ -160,7 +160,7 @@ dialog::backdrop{background:rgb(43 32 25/.6)}
 }
 @media(max-width:600px){
   #inicio .sello{display:none}
-  #inicio{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);height:calc(100svh - 64px);min-height:600px;max-height:820px}
+  #inicio{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);height:calc(100svh - 64px);min-height:790px;max-height:840px}
   #inicio .texto{padding:38px 30px 40px}
   #inicio h1::after{margin-top:16px}
   #inicio p{font-size:17px;margin:14px 0 22px}

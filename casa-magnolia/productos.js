@@ -8,7 +8,7 @@ const TIENDA = {
   // Tu usuario de Instagram, sin @. Vacío: no se muestra el enlace
   instagram: "casa.magnolia21",
   // Piezas que van pasando en la portada, en este orden (usa su id)
-  portada: ["luna", "rosa-dorada", "caracola", "nudo", "florero-silueta", "reloj"],
+  portada: ["luna", "tibor", "nudo", "florero-silueta", "botella", "caracola"],
   // Símbolo que aparece delante de los precios
   moneda: "$",
 };
@@ -72,6 +72,7 @@ const PRODUCTOS = [
     descripcion: "Un tibor clásico con ramas en flor y un ave en vuelo sobre azul profundo. Se convierte en el centro de la habitación.",
     lugar: "Queda bien en la mesa del comedor, la chimenea o la entrada.",
     foto: "img/tibor-azul.jpg",
+    fotoPortada: "img/tibor-portada.jpg",   // versión más alejada, solo para la portada
     precio: 800,
   },
   {
