@@ -26,7 +26,7 @@
   $("pares").innerHTML = PARES.filter(c => c.ids.every(pieza)).map(c => `<article>
     <div class="duo">${c.ids.map(i => img(pieza(i), pieza(i).nombre)).join("")}</div>
     <h3>${esc(c.titulo)}</h3><p>${esc(c.texto)}</p>
-    <button class="btn azul" type="button" data-agregar="${esc(c.ids.join())}">Agregar las dos</button></article>`).join("");
+    <button class="btn cafe" type="button" data-agregar="${esc(c.ids.join())}">Agregar las dos</button></article>`).join("");
 
   const mensaje = () => {
     const filas = Object.entries(pedido).map(([id, n]) => {
@@ -68,7 +68,7 @@
       const p = pieza(d.ver);
       $("ficha").innerHTML = `${img(p, p.nombre)}<div><button class="cerrar" type="button" data-cerrar>Cerrar</button>
         <h2 id="ficha-nombre">${esc(p.nombre)}</h2><p class="gris">${esc(p.acabado)}</p><p>${esc(p.descripcion)}</p><p>${esc(p.lugar)}</p><strong>${precio(p)}</strong>
-        <button class="btn azul" type="button" data-agregar="${esc(p.id)}">Agregar al pedido</button></div>`;
+        <button class="btn cafe" type="button" data-agregar="${esc(p.id)}">Agregar al pedido</button></div>`;
       $("ficha").showModal();
     }
     if (d.agregar) {
