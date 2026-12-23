@@ -21,7 +21,7 @@ const PRODUCTOS = [
     descripcion: "Un disco de curvas suaves con textura de piedra clara. Aporta calma y combina con casi cualquier color.",
     lugar: "Queda bien en una repisa, una mesa de centro o junto a libros.",
     foto: "img/escultura-luna.jpg",
-    precio: null,
+    precio: 1100,
   },
   {
     id: "nudo",
@@ -31,7 +31,7 @@ const PRODUCTOS = [
     lugar: "Queda bien en el recibidor o sobre una consola, cerca de una lámpara.",
     foto: "img/escultura-nudo.jpg",
     encuadre: "72% 50%",
-    precio: null,
+    precio: 1200,
   },
   {
     id: "botella",
@@ -77,7 +77,7 @@ const PRODUCTOS = [
     descripcion: "Una cinta negra que gira sobre sí misma. Líneas limpias y mucho contraste sobre paredes claras.",
     lugar: "Queda bien en un escritorio, un estudio o una sala de tonos claros.",
     foto: "img/escultura-lazo.jpg",
-    precio: null,
+    precio: 850,
   },
   {
     id: "espiga",
@@ -113,7 +113,7 @@ const PRODUCTOS = [
     descripcion: "Una tabla gruesa y alargada con tres huecos redondos y uno más grande. La veta de la madera se aprecia en toda la pieza.",
     lugar: "Queda bien al centro de la mesa o en la barra de la cocina.",
     foto: "img/tabla-madera.jpg",
-    precio: null,
+    precio: 500,
   },
   {
     id: "caracola",
@@ -234,7 +234,7 @@ const PRODUCTOS = [
     lugar: "Queda bien sobre una consola, en el recibidor o en el comedor.",
     foto: "img/rosa-dorada.jpg",
     encuadre: "50% 50%",
-    precio: null,
+    precio: 1400,
   },
   {
     id: "rosa-negra",
@@ -245,7 +245,7 @@ const PRODUCTOS = [
     lugar: "Queda bien sola en una pared clara o cerca de la Rosa Dorada.",
     foto: "img/rosa-negra.jpg",
     encuadre: "50% 50%",
-    precio: null,
+    precio: 1400,
   },
   {
     id: "cuadro-balcones",
@@ -256,7 +256,7 @@ const PRODUCTOS = [
     lugar: "Queda bien en un vestidor, un tocador o el recibidor.",
     foto: "img/cuadro-balcones.jpg",
     encuadre: "50% 50%",
-    precio: null,
+    precio: 520,
   },
   {
     id: "cuadro-arcos",
@@ -267,7 +267,7 @@ const PRODUCTOS = [
     lugar: "Queda bien sobre un escritorio, en un pasillo o junto al Cuadro Balcones.",
     foto: "img/cuadro-arcos.jpg",
     encuadre: "50% 50%",
-    precio: null,
+    precio: 620,
   },
   {
     id: "reloj",
