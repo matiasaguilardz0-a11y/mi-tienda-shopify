@@ -5,6 +5,8 @@
 const TIENDA = {
   // Tu WhatsApp con código de país, solo números. Ejemplo: "528710000000"
   whatsapp: "528714043921",
+  // Tu usuario de Instagram, sin @. Vacío: no se muestra el enlace
+  instagram: "",
   // Símbolo que aparece delante de los precios
   moneda: "$",
 };

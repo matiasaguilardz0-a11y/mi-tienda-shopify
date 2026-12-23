@@ -24,6 +24,13 @@
     } catch {}
   };
 
+  const wa = t => `https://wa.me/${TIENDA.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(t)}`;
+  document.querySelectorAll("[data-wa]").forEach(a => { a.href = wa(a.dataset.wa); });
+  if (TIENDA.instagram) document.querySelectorAll("[data-instagram]").forEach(a => {
+    a.href = `https://www.instagram.com/${encodeURIComponent(TIENDA.instagram.replace("@", ""))}/`;
+    a.hidden = false;
+  });
+
   let pedido = {};
   try { pedido = JSON.parse(localStorage.getItem("cm-pedido")) || {}; } catch {}
   for (const id in pedido) if (!pieza(id) || !(pedido[id] > 0)) delete pedido[id];
@@ -59,7 +66,7 @@
     const suma = ids.reduce((s, id) => s + (pieza(id).precio || 0) * pedido[id], 0);
     const faltan = ids.some(id => pieza(id).precio == null);
     $("total").textContent = !suma ? "Te confirmamos el precio por WhatsApp." : `Total: ${dinero(suma)}${faltan ? " más las piezas a consultar" : ""}`;
-    $("enviar").href = `https://wa.me/${TIENDA.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(mensaje())}`;
+    $("enviar").href = wa(mensaje());
     guardar();
   };
 
