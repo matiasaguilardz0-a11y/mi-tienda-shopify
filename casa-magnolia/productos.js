@@ -122,7 +122,7 @@ const PRODUCTOS = [
     descripcion: "Una forma que se enrolla sobre sí misma, como una caracola. Cambia según el lado desde donde la mires.",
     lugar: "Queda bien en un librero, un escritorio o una mesa de centro.",
     foto: "img/escultura-caracola.jpg",
-    precio: null,
+    precio: 1100,
   },
   {
     id: "raiz",
@@ -185,7 +185,7 @@ const PRODUCTOS = [
     descripcion: "Dos lazos que se cruzan sin principio ni fin, sobre una base cuadrada del mismo tono.",
     lugar: "Queda bien en una consola, un librero o una mesa de centro.",
     foto: "img/escultura-orbita.jpg",
-    precio: null,
+    precio: 500,
   },
   {
     id: "relieve",
@@ -194,7 +194,7 @@ const PRODUCTOS = [
     descripcion: "Una pieza de curvas amplias con flores en relieve y textura marcada, como hecha a mano.",
     lugar: "Queda bien en un buró, un recibidor o una repisa amplia.",
     foto: "img/pieza-relieve.jpg",
-    precio: null,
+    precio: 700,
   },
   {
     id: "maceta-martillada",
@@ -299,7 +299,7 @@ const PRODUCTOS = [
     lugar: "Queda bien solo, como pieza protagonista, o con una o dos ramas largas.",
     foto: "img/florero-silueta.jpg",
     encuadre: "50% 40%",
-    precio: null,
+    precio: 650,
   },
   {
     id: "botellon",
