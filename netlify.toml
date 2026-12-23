@@ -1,4 +1,4 @@
-# Casa Magnolia: sitio estático, sin compilación
+# Casa Magnolia
 [build]
   publish = "casa-magnolia"
-  command = ""
+  command = "node herramientas/fichas.js"

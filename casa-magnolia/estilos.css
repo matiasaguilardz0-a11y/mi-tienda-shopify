@@ -130,6 +130,20 @@ dialog::backdrop{background:rgb(43 32 25/.6)}
 .botones{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #cookies:not([hidden])~#aviso{bottom:auto;top:96px}
 
+/* ficha de cada pieza y aviso de privacidad */
+.hoja{padding-block:clamp(20px,4vw,56px) 100px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,72px);align-items:center}
+.hoja>img{max-width:100%;width:auto;height:auto;max-height:calc(100dvh - 150px);margin:auto}
+.hoja div{display:grid;gap:16px;justify-items:start}
+.hoja h1{font-size:clamp(38px,4.6vw,60px)}
+.texto-legal{padding-block:clamp(36px,6vw,72px) 110px}
+.texto-legal>*{max-width:68ch}
+.texto-legal h1{font-size:clamp(38px,5vw,60px)}
+.texto-legal h2{font-size:28px;margin-top:36px;color:var(--cafe)}
+.texto-legal p{margin-top:12px}
+.texto-legal ul{margin:12px 0 0;padding-left:20px;display:grid;gap:6px}
+.texto-legal .btn{margin-top:28px}
+@media(max-width:760px){.hoja{grid-template-columns:1fr}}
+
 @media(min-width:601px){.mandos{bottom:58px}.lamina span{padding-top:110px}}
 @media(max-width:940px){header [data-instagram]{display:none}header{gap:20px}nav{gap:22px}}
 @media(max-width:760px){

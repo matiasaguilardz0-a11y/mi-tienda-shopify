@@ -83,7 +83,7 @@
   const mensaje = () => {
     const filas = Object.entries(pedido).map(([id, n]) => {
       const p = pieza(id);
-      return `- ${n} x ${p.nombre}${p.precio == null ? "" : ` (${dinero(p.precio * n)})`}`;
+      return `- ${n} x ${p.nombre}${p.precio == null ? "" : ` (${dinero(p.precio * n)})`}\n  ${TIENDA.sitio}/p/${id}`;
     });
     return `Hola, Casa Magnolia. Me interesan estas piezas:\n${filas.join("\n")}\n¿Me mandan fotos de cada pieza y me confirman precio, disponibilidad y entrega?`;
   };
@@ -147,4 +147,7 @@
   $("ver-cookies").onclick = () => { $("cookies").hidden = false; $("cookies").querySelector("button").focus(); };
   $("ver-pedido").onclick = () => $("pedido").showModal();
   pintar();
+  // enlace directo a una pieza: ?pieza=tibor
+  const directa = pieza(new URLSearchParams(location.search).get("pieza"));
+  if (directa) $("lista").querySelector(`[data-ver="${directa.id}"]`).click();
 }

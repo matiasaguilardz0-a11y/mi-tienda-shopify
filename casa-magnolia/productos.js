@@ -5,6 +5,8 @@
 const TIENDA = {
   // Tu WhatsApp con código de país, solo números. Ejemplo: "528710000000"
   whatsapp: "528714043921",
+  // Dirección de la página en internet, sin diagonal al final
+  sitio: "https://casamagnoliadecoracion.netlify.app",
   // Tu usuario de Instagram, sin @. Vacío: no se muestra el enlace
   instagram: "casa.magnolia21",
   // Piezas que van pasando en la portada, en este orden (usa su id)
