@@ -173,6 +173,12 @@ dialog::backdrop{background:rgb(43 32 25/.6)}
   #ficha .cerrar{margin-bottom:-8px}
   #ficha .btn{position:sticky;bottom:14px;width:100%;box-shadow:0 0 0 14px var(--blanco)}
 }
+/* celular acostado: el pedido completo se desliza */
+@media(max-height:520px){
+  #pedido[open]{display:block;overflow:auto}
+  #lineas{overflow:visible}
+  .cab{position:sticky;top:0;background:var(--blanco);z-index:1;padding-block:10px}
+}
 @media(prefers-reduced-motion:no-preference){
   html{scroll-behavior:smooth}
   #pase{animation:entra .9s cubic-bezier(.2,.8,.2,1)}
