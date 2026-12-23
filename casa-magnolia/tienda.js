@@ -41,6 +41,40 @@
     <div class="info"><h3>${esc(p.nombre)}</h3><p>${esc(p.acabado)}${p.medidas ? `<br>${esc(p.medidas)}` : ""}</p><p class="precio">${precio(p)}</p>
     <button class="btn linea" type="button" data-agregar="${esc(p.id)}" aria-label="Agregar ${esc(p.nombre)}">Agregar</button></div></li>`).join("");
 
+  // Portada: las piezas pasan solas; se detiene con el botón, al abrir una pieza o si la persona pide menos movimiento
+  const lamina = (TIENDA.portada || []).map(pieza).filter(Boolean);
+  if (lamina.length > 1) {
+    const caja = $("pase");
+    caja.innerHTML = lamina.map(p => `<button class="lamina" type="button" data-ver="${esc(p.id)}" aria-label="Ver ${esc(p.nombre)}">${img(p)}<span><strong>${esc(p.nombre)}</strong>${precio(p)}</span></button>`).join("")
+      + `<div class="mandos">${lamina.map((p, i) => `<button type="button" data-ir="${i}" aria-label="Mostrar ${esc(p.nombre)}"></button>`).join("")}<button id="pausa" type="button"></button></div>`;
+    const hojas = [...caja.querySelectorAll(".lamina")], puntos = [...caja.querySelectorAll("[data-ir]")];
+    let actual = 0, turno, parado = matchMedia("(prefers-reduced-motion:reduce)").matches, x0 = null, deslizo = false;
+    const programar = () => {
+      clearTimeout(turno);
+      $("pausa").className = parado ? "parado" : "";
+      $("pausa").setAttribute("aria-label", parado ? "Reanudar las piezas" : "Pausar las piezas");
+      if (!parado) turno = setTimeout(() => document.hidden || document.querySelector("dialog[open]") ? programar() : mostrar(actual + 1), 4500);
+    };
+    const mostrar = i => {
+      actual = (i + hojas.length) % hojas.length;
+      hojas.forEach((h, k) => { h.classList.toggle("si", k === actual); h.inert = k !== actual; });
+      puntos.forEach((b, k) => k === actual ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"));
+      programar();
+    };
+    puntos.forEach((b, i) => { b.onclick = () => mostrar(i); });
+    $("pausa").onclick = () => { parado = !parado; programar(); };
+    // deslizar con el dedo
+    caja.onpointerdown = e => { x0 = e.clientX; deslizo = false; };
+    caja.onpointerup = e => {
+      const d = x0 === null ? 0 : e.clientX - x0; x0 = null;
+      if (Math.abs(d) > 40) { deslizo = true; mostrar(actual + (d < 0 ? 1 : -1)); }
+    };
+    caja.onpointercancel = () => { x0 = null; };
+    caja.ondragstart = () => false;
+    caja.addEventListener("click", e => { if (deslizo) { e.stopPropagation(); deslizo = false; } }, true);
+    mostrar(0);
+  }
+
   $("pares").innerHTML = PARES.filter(c => c.ids.every(pieza)).map(c => `<article>
     <div class="duo">${c.ids.map(i => img(pieza(i), pieza(i).nombre)).join("")}</div>
     <h3>${esc(c.titulo)}</h3><p>${esc(c.texto)}</p>

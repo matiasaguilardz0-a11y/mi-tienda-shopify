@@ -7,6 +7,8 @@ const TIENDA = {
   whatsapp: "528714043921",
   // Tu usuario de Instagram, sin @. Vacío: no se muestra el enlace
   instagram: "casa.magnolia21",
+  // Piezas que van pasando en la portada, en este orden (usa su id)
+  portada: ["luna", "rosa-dorada", "caracola", "nudo", "florero-silueta", "reloj"],
   // Símbolo que aparece delante de los precios
   moneda: "$",
 };
