@@ -146,10 +146,5 @@
   $("cookies").hidden = !!permiso;
   $("ver-cookies").onclick = () => { $("cookies").hidden = false; $("cookies").querySelector("button").focus(); };
   $("ver-pedido").onclick = () => $("pedido").showModal();
-  $("copiar").onclick = async () => {
-    try { await navigator.clipboard.writeText(mensaje()); $("copiar").textContent = "Pedido copiado"; }
-    catch { $("copiar").textContent = "No se pudo copiar"; }
-    setTimeout(() => $("copiar").textContent = "Copiar pedido", 2000);
-  };
   pintar();
 }
