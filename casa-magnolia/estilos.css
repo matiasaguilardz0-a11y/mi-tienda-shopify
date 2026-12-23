@@ -133,9 +133,10 @@ dialog::backdrop{background:rgb(43 32 25/.6)}
   #cookies h2{font-size:24px}
   #cookies p{margin:4px 0 12px;font-size:15px;line-height:1.45}
   #ficha[open]{grid-template-columns:1fr}
-  #ficha img{height:38dvh}
+  #ficha img{height:auto;max-height:62dvh;object-position:50% 6%!important}
   #ficha div{padding:8px 20px 14px;gap:10px}
   #ficha .cerrar{margin-bottom:-8px}
+  #ficha .btn{position:sticky;bottom:14px;width:100%;box-shadow:0 0 0 14px var(--blanco)}
 }
 @media(prefers-reduced-motion:no-preference){
   html{scroll-behavior:smooth}
