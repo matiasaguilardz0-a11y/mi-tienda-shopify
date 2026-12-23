@@ -3,8 +3,8 @@
    ============================================================ */
 
 const TIENDA = {
-  // Tu WhatsApp con código de país, solo números. Ejemplo: "5215512345678"
-  whatsapp: "",
+  // Tu WhatsApp con código de país, solo números. Ejemplo: "528710000000"
+  whatsapp: "528714043921",
   // Símbolo que aparece delante de los precios
   moneda: "$",
 };
