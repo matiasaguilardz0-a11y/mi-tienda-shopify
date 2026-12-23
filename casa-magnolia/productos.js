@@ -49,7 +49,7 @@ const PRODUCTOS = [
     descripcion: "Un florero cubierto de piezas claras que forman un mosaico y brillan suavemente según la luz.",
     lugar: "Queda bien en una repisa, un baño o junto a piezas doradas.",
     foto: "img/florero-nacar.jpg",
-    precio: null,
+    precio: 560,
   },
   {
     id: "espiral",
@@ -59,7 +59,7 @@ const PRODUCTOS = [
     lugar: "Queda bien en un librero o al lado de piezas más bajas.",
     foto: "img/escultura-espiral.jpg",
     encuadre: "50% 6%",
-    precio: null,
+    precio: 1200,
   },
   {
     id: "tibor",
@@ -68,7 +68,7 @@ const PRODUCTOS = [
     descripcion: "Un tibor clásico con ramas en flor y un ave en vuelo sobre azul profundo. Se convierte en el centro de la habitación.",
     lugar: "Queda bien en la mesa del comedor, la chimenea o la entrada.",
     foto: "img/tibor-azul.jpg",
-    precio: null,
+    precio: 800,
   },
   {
     id: "lazo",
@@ -95,7 +95,7 @@ const PRODUCTOS = [
     descripcion: "Un plato hondo de boca amplia con tejido por fuera e interior liso. Suma textura y calidez a la mesa.",
     lugar: "Queda bien como centro de mesa o sobre una consola.",
     foto: "img/cuenco-tejido.jpg",
-    precio: null,
+    precio: 800,
   },
   {
     id: "banco",
@@ -104,7 +104,7 @@ const PRODUCTOS = [
     descripcion: "Un banco alto con asiento y respaldo acolchados en cuadros, reposapiés y base redonda cromada.",
     lugar: "Queda bien en la barra de la cocina, un desayunador o un bar en casa.",
     foto: "img/banco-negro.jpg",
-    precio: null,
+    precio: 3200,
   },
   {
     id: "tabla",
@@ -212,7 +212,7 @@ const PRODUCTOS = [
     descripcion: "Una maceta dorada con anillos en relieve sobre una base alta de color negro.",
     lugar: "Queda bien junto a un sillón o en pareja con la Maceta Martillada.",
     foto: "img/maceta-anillos.jpg",
-    precio: null,
+    precio: 1050,
   },
   {
     id: "cuadro-relieve",
@@ -223,7 +223,7 @@ const PRODUCTOS = [
     lugar: "Queda bien sobre un sillón, la cabecera o una pared amplia de la sala.",
     foto: "img/cuadro-relieve.jpg",
     encuadre: "50% 50%",
-    precio: null,
+    precio: 2200,
   },
   {
     id: "rosa-dorada",
@@ -289,7 +289,7 @@ const PRODUCTOS = [
     lugar: "Queda bien en un baño, un pasillo o en grupo con otros cuadros chicos.",
     foto: "img/cuadro-rama.jpg",
     encuadre: "50% 50%",
-    precio: null,
+    precio: 350,
   },
   {
     id: "florero-silueta",
@@ -319,6 +319,6 @@ const PRODUCTOS = [
     lugar: "Queda bien en una barra de cocina o un desayunador.",
     foto: "img/banco-beige.jpg",
     encuadre: "50% 40%",
-    precio: null,
+    precio: 3200,
   },
 ];
