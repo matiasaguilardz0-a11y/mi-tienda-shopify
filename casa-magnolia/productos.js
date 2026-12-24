@@ -316,7 +316,7 @@ const PRODUCTOS = [
     lugar: "Queda bien en el piso o sobre una consola, con ramas de eucalipto.",
     foto: "img/botellon-vidrio.jpg",
     encuadre: "50% 40%",
-    precio: null,
+    precio: 1500,
   },
   {
     id: "banco-beige",
