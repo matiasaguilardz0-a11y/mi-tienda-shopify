@@ -111,7 +111,7 @@ const PRODUCTOS = [
     descripcion: "Un banco alto con asiento y respaldo acolchados en cuadros, reposapiés y base redonda cromada.",
     lugar: "Queda bien en la barra de la cocina, un desayunador o un bar en casa.",
     foto: "img/banco-negro.jpg",
-    precio: 3200,
+    precio: 2900,
   },
   {
     id: "tabla",
@@ -129,7 +129,7 @@ const PRODUCTOS = [
     descripcion: "Una forma que se enrolla sobre sí misma, como una caracola. Cambia según el lado desde donde la mires.",
     lugar: "Queda bien en un librero, un escritorio o una mesa de centro.",
     foto: "img/escultura-caracola.jpg",
-    precio: 1100,
+    precio: 400,
   },
   {
     id: "raiz",
@@ -326,6 +326,6 @@ const PRODUCTOS = [
     lugar: "Queda bien en una barra de cocina o un desayunador.",
     foto: "img/banco-beige.jpg",
     encuadre: "50% 40%",
-    precio: 3200,
+    precio: 2900,
   },
 ];
